@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppealKit: App Store rejection and suspension appeal letters</title>
+<body style="font-family:system-ui;max-width:560px;margin:3rem auto;padding:0 1rem;line-height:1.5">
+<h1>Paste your rejection. Get an appeal letter you can send.</h1>
+<p>For solo iOS/Android developers hit by a guideline rejection (e.g. 4.3(b)) or an account suspension. You get a checklist of what the reviewer cited and a draft appeal citing the exact guideline text.</p>
+<p><b>Planned price:</b> $29 one-time. No payment now: join the waitlist and we email you when it opens.</p>
+<p>No guarantee of outcome. We are not affiliated with Apple or Google.</p>
+<form id="f" action="https://webhook.site/c68f3ea5-6d14-4c05-8882-d4debcf5e742" method="post"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email"> <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"> <button>Join waitlist</button></form>
+<p id="d" role="status" aria-live="polite"></p>
+<script>
+const f=document.getElementById('f'),d=document.getElementById('d'),K='appealkit-sent',EP='https://webhook.site/c68f3ea5-6d14-4c05-8882-d4debcf5e742';
+f.addEventListener('submit',async e=>{e.preventDefault();
+const em=f.email.value.trim().toLowerCase();
+if(f.website.value){d.textContent='Saved.';return}
+if(localStorage.getItem(K)===em){d.textContent='You are already on the list.';return}
+try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:em,time:new Date().toISOString(),source:'appealkit-pages'})});
+if(!r.ok)throw 0;localStorage.setItem(K,em);d.textContent='Saved. We will email you once, when it opens.'}
+catch(x){d.textContent='Could not save. Please try again later.'}});
+</script>
+<h2 style="margin-top:2rem">Example (invented, for illustration)</h2>
+<p><small>Sample input and output. The rejection text below is made up; real output will use the text you paste.</small></p>
+<p><b>Rejection pasted:</b></p>
+<blockquote style="margin:0 0 1rem;padding:.5rem 1rem;background:#f4f4f4">Guideline 4.3(b) - Design - Spam. Your app duplicates the content and features of other apps in the same category. Please revise the app to provide a unique, high-quality experience.</blockquote>
+<p><b>Checklist you get:</b></p>
+<ol>
+<li>Cited guideline: 4.3(b). The reviewer says the app is too similar to others in its category.</li>
+<li>List what your app does that the closest 3 apps in the store do not. Use the reviewer's wording (&quot;unique, high-quality experience&quot;).</li>
+<li>Check that the app is not a template re-skin or a second submission of the same app under another bundle ID.</li>
+<li>Prepare screenshots or a short screen recording of the differing features.</li>
+<li>Decide: reply in Resolution Center with your explanation, or resubmit after changing the app.</li>
+</ol>
+<p><b>Draft appeal opening:</b></p>
+<blockquote style="margin:0 0 1rem;padding:.5rem 1rem;background:#f4f4f4">Hello, thank you for the review. We understand the app was rejected under 4.3(b). Below we describe the features that set it apart from similar apps, with a screen recording attached.</blockquote>
+
+<p><small>Why: <a href="https://news.ycombinator.com/item?id=50697631">a suspended-account thread with 224+ comments on Hacker News</a>.</small></p>
+</body></html>
